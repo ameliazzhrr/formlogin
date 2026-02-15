@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Login Lengkap Pink</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FFE4E1; /* Pink lembut */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: background-color 0.5s;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+        h2 {
+            color: #FF69B4; /* Pink cerah */
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #FF69B4;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #FF69B4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #FF1493; /* Pink gelap */
+        }
+        .dashboard {
+            display: none; /* Sembunyikan dashboard awalnya */
+            width: 100%;
+            max-width: 800px;
+        }
+        .dashboard header {
+            background-color: #FF69B4;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .dashboard .content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .menu {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .menu a {
+            text-decoration: none;
+            color: #FF69B4;
+            padding: 10px 20px;
+            border: 1px solid #FF69B4;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .menu a:hover {
+            background-color: #FF69B4;
+            color: white;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: #FFF0F5;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #FF69B4;
+        }
+        .card h3 {
+            color: #FF69B4;
+        }
+        .logout-btn {
+            margin-top: 20px;
+            background-color: #FF1493;
+        }
+        .logout-btn:hover {
+            background-color: #DC143C;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="login-form">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Masuk</button>
+            </form>
+        </div>
+        
+        <div class="dashboard" id="dashboard">
+            <header>
+                <h1>Dashboard Pink</h1>
+            </header>
+            <div class="content">
+                <p>Selamat datang, <span id="userName"></span>! Ini adalah halaman utama setelah login.</p>
+                <div class="menu">
+                    <a href="#">Profil</a>
+                    <a href="#">Pengaturan</a>
+                    <a href="#" id="logout">Logout</a>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Statistik</h3>
+                        <p>Lihat data penggunaan Anda di sini.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Notifikasi</h3>
+                        <p>Pesan terbaru dan pembaruan.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Tugas</h3>
+                        <p>Daftar tugas harian Anda.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Laporan</h3>
+                        <p>Unduh laporan bulanan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const loginDiv = document.getElementById('login-form');
+        const dashboard = document.getElementById('dashboard');
+        const userNameSpan = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logout');
+
+        // Simulasi login (ganti dengan backend nyata untuk keamanan)
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Validasi sederhana (contoh: username "admin", password "123")
+            if (username === 'amel' && password === '180421') {
+                userNameSpan.textContent = username;
+                loginDiv.style.display = 'none';
+                dashboard.style.display = 'block';
+                document.body.style.height = 'auto'; // Sesuaikan tinggi body
+            } else {
+                alert('Username atau password salah!');
+            }
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            dashboard.style.display = 'none';
+            loginDiv.style.display = 'block';
+            document.body.style.height = '100vh';
+            loginForm.reset();
+        });
+    </script>
+</body>
+</html>
